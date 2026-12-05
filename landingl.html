@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142b45">
+<title>Public Administration | Personal Portfolio</title>
+
+<style>
+:root {
+  --navy: #142b45;
+  --blue: #315b83;
+  --light: #eef3f7;
+  --text: #202c39;
+  --muted: #687789;
+  --line: #dce3ea;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Pretendard", "Noto Sans KR",
+               "Malgun Gothic", sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.container {
+  width: min(100% - 40px, 920px);
+  margin: 0 auto;
+}
+
+section {
+  padding: 85px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(36px, 8vw, 66px);
+  line-height: 1.25;
+  letter-spacing: -2px;
+  color: var(--navy);
+}
+
+h2 {
+  font-size: clamp(27px, 5vw, 38px);
+  line-height: 1.35;
+  color: var(--navy);
+  margin-bottom: 35px;
+  letter-spacing: -1px;
+}
+
+h3 {
+  font-size: 21px;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: 17px;
+}
+
+.hero {
+  background: var(--light);
+  padding: 110px 0 100px;
+}
+
+.hero .subtitle {
+  font-size: 19px;
+  color: var(--muted);
+  margin: 25px 0;
+}
+
+.hero .intro {
+  font-size: 18px;
+  max-width: 620px;
+  margin-bottom: 35px;
+}
+
+.primary-button {
+  display: inline-block;
+  padding: 17px 27px;
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 800;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.primary-button:hover {
+  background: var(--blue);
+  transform: translateY(-2px);
+}
+
+.role-tag {
+  display: inline-block;
+  background: white;
+  color: var(--navy);
+  padding: 8px 14px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  padding: 25px 20px;
+  border-radius: 10px;
+  background: white;
+}
+
+.card-number {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--blue);
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.artifact-list {
+  display: grid;
+  gap: 14px;
+}
+
+.artifact {
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.artifact p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 5px;
+}
+
+.artifact-number {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.case-box {
+  background: var(--light);
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.case-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 15px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.metric {
+  background: white;
+  padding: 20px 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.metric strong {
+  display: block;
+  color: var(--blue);
+  font-size: 34px;
+}
+
+.metric span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.case-detail {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.case-detail p {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.work-box {
+  border-left: 4px solid var(--blue);
+  padding: 10px 0 10px 22px;
+  margin-bottom: 25px;
+}
+
+.work-box p {
+  color: var(--muted);
+}
+
+.contact {
+  background: var(--navy);
+  color: white;
+  padding: 75px 0;
+}
+
+.contact h2 {
+  color: white;
+}
+
+.contact p {
+  color: #d5e0eb;
+  margin: 10px 0;
+}
+
+.footer {
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .container {
+    width: min(100% - 36px, 920px);
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .hero {
+    padding: 80px 0 75px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    gap: 7px;
+  }
+
+  .metric {
+    padding: 17px 5px;
+  }
+
+  .metric strong {
+    font-size: 29px;
+  }
+
+  .metric span {
+    font-size: 12px;
+  }
+
+  .artifact {
+    padding: 19px 15px;
+  }
+
+  .case-box {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1. 첫 화면 -->
+<header class="hero">
+  <div class="container">
+    <span class="role-tag">
+      PUBLIC ADMINISTRATION · INTERN
+    </span>
+
+    <p class="eyebrow">PERSONAL PORTFOLIO</p>
+
+    <h1>
+      문제를 발견하고,<br>
+      근거로 검증하며,<br>
+      실행으로 연결합니다.
+    </h1>
+
+    <p class="subtitle">
+      국회예산결산특별위원회 인턴 지원
+    </p>
+
+    <p class="intro">
+      행정의 가치는 정책을 만드는 것에서 끝나지 않습니다.
+      문제를 정확하게 정의하고, 자료를 꼼꼼하게 확인하며,
+      다양한 의견을 실행 가능한 결과로 연결하는 것이
+      제가 생각하는 행정의 역할입니다.
+    </p>
+
+    <a class="primary-button" href="#artifacts">
+      산출물 3개 보기 ↓
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. 강점 3가지 -->
+<section id="strengths">
+  <div class="container">
+    <p class="eyebrow">MY STRENGTHS</p>
+    <h2>업무에 필요한 세 가지 역량</h2>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-number">01 / DEFINE</div>
+        <h3>문제 정의</h3>
+        <p>
+          표면적인 현상에 머무르지 않고,
+          실제 이용자가 겪는 불편을 찾아
+          해결해야 할 문제를 구체화합니다.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-number">02 / VERIFY</div>
+        <h3>결과 검증</h3>
+        <p>
+          공고문과 기준을 비교하고,
+          자료의 불일치와 오류를 확인하여
+          결과의 정확성을 높입니다.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-number">03 / EXECUTE</div>
+        <h3>협의와 실행</h3>
+        <p>
+          이용자의 의견을 수렴하고,
+          개선이 필요한 부분을 정리하여
+          실제 업무에 반영하는 것을 지향합니다.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 산출물 -->
+<section id="artifacts">
+  <div class="container">
+    <p class="eyebrow">WORK EVIDENCE</p>
+    <h2>말보다 결과물로 증명합니다.</h2>
+
+    <div class="artifact-list">
+
+      <article class="artifact">
+        <div>
+          <h3>문제 정의서</h3>
+          <p>청년정책 신청 과정의 불편 요소 분석</p>
+        </div>
+        <span class="artifact-number">01</span>
+      </article>
+
+      <article class="artifact">
+        <div>
+          <h3>공고문 대조표</h3>
+          <p>지원 기준과 공고 내용의 불일치 검토</p>
+        </div>
+        <span class="artifact-number">02</span>
+      </article>
+
+      <article class="artifact">
+        <div>
+          <h3>이용자 의견 반영표</h3>
+          <p>이용자 의견 수집 및 개선 방향 정리</p>
+        </div>
+        <span class="artifact-number">03</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. 사례 -->
+<section id="case">
+  <div class="container">
+    <p class="eyebrow">PROJECT CASE</p>
+    <h2>문제를 발견하고 개선 방향을 찾다.</h2>
+
+    <div class="case-box">
+      <div class="case-title">
+        청년정책 신청 절차 불편 찾기
+      </div>
+
+      <p>
+        정책의 지원 내용만큼 중요한 것은
+        이용자가 실제로 신청할 수 있는 절차입니다.
+        청년정책 신청 과정에서 발생하는 불편과
+        안내 내용의 오류를 점검하는 사례입니다.
+      </p>
+
+      <div class="metrics">
+        <div class="metric">
+          <strong>7곳</strong>
+          <span>막힌 신청 지점</span>
+        </div>
+
+        <div class="metric">
+          <strong>2곳</strong>
+          <span>틀린 조항</span>
+        </div>
+
+        <div class="metric">
+          <strong>5명</strong>
+          <span>이용자 의견</span>
+        </div>
+      </div>
+
+      <div class="case-detail">
+        <h3>문제 발견</h3>
+        <p>
+          신청 과정에서 이용자가 막히는 지점 7곳을
+          확인하고, 공고문과 관련 기준을 대조했습니다.
+        </p>
+
+        <h3>결과 검증</h3>
+        <p>
+          대조 과정에서 잘못 기재된 조항 2곳을
+          발견하여 확인이 필요한 내용을 구분했습니다.
+        </p>
+
+        <h3>의견 수렴</h3>
+        <p>
+          이용자 5명의 의견을 바탕으로 신청 과정의
+          불편 요소를 정리하고 개선 방향을 검토했습니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 일하는 태도 -->
+<section id="attitude">
+  <div class="container">
+    <p class="eyebrow">WORKING PRINCIPLES</p>
+    <h2>제가 일하는 방식</h2>
+
+    <div class="work-box">
+      <h3>첫째, 근거부터 확인합니다.</h3>
+      <p>
+        정책과 행정자료를 다룰 때 추측보다
+        공식 자료와 기준을 우선합니다.
+      </p>
+    </div>
+
+    <div class="work-box">
+      <h3>둘째, 작은 오류도 놓치지 않습니다.</h3>
+      <p>
+        사소한 문구와 수치의 차이도
+        행정서비스의 신뢰에 영향을 줄 수 있다고 생각합니다.
+      </p>
+    </div>
+
+    <div class="work-box">
+      <h3>셋째, 의견을 실행으로 연결합니다.</h3>
+      <p>
+        다양한 관점을 경청하고,
+        확인된 문제를 개선 가능한 과제로 정리합니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 연락처 -->
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="eyebrow" style="color:#a9c8e5">
+      CONTACT
+    </p>
+
+    <h2>
+      정확한 자료와 책임감 있는 태도로<br>
+      국회의 의정활동을 지원하겠습니다.
+    </h2>
+
+    <p>지원 기관 : 국회예산결산특별위원회</p>
+    <p>지원 직무 : 인턴</p>
+    <p>이메일 : 입력 필요</p>
+    <p>연락처 : 입력 필요</p>
+
+    <p style="margin-top:30px; font-weight:700;">
+      작은 문제도 지나치지 않고,<br>
+      확인한 결과에 책임지는 지원자가 되겠습니다.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    PERSONAL PORTFOLIO · PUBLIC ADMINISTRATION
+  </div>
+</footer>
+
+</body>
+</html>
